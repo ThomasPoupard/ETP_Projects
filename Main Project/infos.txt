@@ -1,0 +1,51 @@
+Data sources:
+
+- Registre des polluants SwissPRTR: https://www.bafu.admin.ch/fr/swissprtr-fr
+- Géodonnées autour de l'eau de l'OFEV: https://www.bafu.admin.ch/fr/eau-donnees-sig
+- FOEN basic monitoring network for surfaces water: https://data.geo.admin.ch/browser/index.html#/collections/ch.bafu.hydrologie-hydromessstationen/items/hydrologie-hydromessstationen?.asset=asset-hydrologie-hydromessstationen_2056-shp-zip (attention c'est en LV03 EPSG:21781 contrairement à ce qui est indiqué)
+- Water temperature monitoring stations: https://data.geo.admin.ch/browser/index.html#/collections/ch.bafu.hydrologie-wassertemperaturmessstationen/items/hydrologie-wassertemperaturmessstationen
+
+Criteria for the choice of location:
+
+* Facility not too far downstream of a monitoring station measuring both discharge and temperature
+* River relatively straight over the study area, no branching, no significant stream flowing into the river
+* Pollutant easily characterizable => total chloride / total fluoride / total phosphorus
+* Facility with data from latest available year (2024)
+* Only point source, water as the medium
+
+Location chosen:
+
+Monitoring station = Aare-Thun, X = 2613230 [m] Y = 1179280 [m], lat = 46.764570196 [°N] lon = 7.611825140 [°E]
+Facility = ARA Thunersee ID = 171, X = 2612150 [m] Y = 1181000 [m], lat = 46.780062736 [°N] lon = 7.597732691 [°E], pollutant = Gesamtstickstoff
+
+Downstream coordinates = lat = 46.797320 [°N] lon = 7.582020 [°E] (might want to reduce depending on size of pollutant plume)
+
+Document certifying that the Aare is indeed the outfall point of the ARA Thunersee: https://www.arathunersee.ch/site/assets/files/1021/abwasserkennzahlen.pdf
+
+---
+
+Generate splines to smoothen geometry stemming from a polyline
+
+---
+
+https://micropoll.ch/wp-content/uploads/2021/07/2019_ARA-Thunersee_B_ARA-Thunersee-Erfahrungen-1-Jahr_d.pdf (p.13)
+Effluent concentration [mg N/L]:
+- N_tot: 9.98
+- NO3-N: 8.08
+- NO2-N: 0.04
+- NH4-N: 0.24
+
+---
+
+Document providing guidelines for minimum and maximum WWTP pipe flow velocity (0.6 - 1.0 m/s): https://iaac-aeic.gc.ca/050/documents/p80122/142888E.pdf (p.423)
+
+FOEN river profile:
+https://data.bafu.admin.ch/en/dataproduct-water-river-profile (infos)
+https://data.bafu.admin.ch/en/download-builder?dataset=water_river_profile_cross_sections&columns=gwl_no%2Criver_name%2Csection_name%2Cgewiss_address%2Cpoint_role%2Ccross_distance%2Ceasting%2Cnorthing%2Cheight%2Csurvey_date&where=%7B%22_and%22%3A%5B%7B%22river_name%22%3A%7B%22_eq%22%3A%22Aare%22%7D%7D%2C%7B%22gwl_no%22%3A%7B%22_eq%22%3A%22CH0000370000%22%7D%7D%2C%7B%22gewiss_address%22%3A%7B%22_eq%22%3A%22212154%22%7D%7D%2C%7B%22survey_date%22%3A%7B%22_gt%22%3A%222024-01-01T00%3A00%22%7D%7D%5D%7D&format=csv (data download)
+
+We assume that the riverbed profile is the same at the monitoring station than at the closest cross-sectional profile survey (equivalent to assuming a similar average water depth)
+Width: 32m
+Area: 140m^2
+Discharge: 117m^3/s (monitoring station Aare-Thun, average value for April 2024 (same year as pollutant load data & same year and month as riverbed survey))
+Velocity = Q / A = 0.8 m/s
+
