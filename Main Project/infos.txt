@@ -35,17 +35,28 @@ Effluent concentration [mg N/L]:
 - NO2-N: 0.04
 - NH4-N: 0.24
 
----
+Load: 140'000 kg N_tot/a
+
+Discharge = Load / Concentration = 0.44 m^3/s
 
 Document providing guidelines for minimum and maximum WWTP pipe flow velocity (0.6 - 1.0 m/s): https://iaac-aeic.gc.ca/050/documents/p80122/142888E.pdf (p.423)
+
+A = Q / V (taking V = 0.8 m/s)
+D = sqrt(4 * A / pi) = 0.8 m
+
+Mass fraction NO3 = Concentration NO3-N * (MM NO3 / MM N) / density water = 3.58 * 1e-5
+
+---
 
 FOEN river profile:
 https://data.bafu.admin.ch/en/dataproduct-water-river-profile (infos)
 https://data.bafu.admin.ch/en/download-builder?dataset=water_river_profile_cross_sections&columns=gwl_no%2Criver_name%2Csection_name%2Cgewiss_address%2Cpoint_role%2Ccross_distance%2Ceasting%2Cnorthing%2Cheight%2Csurvey_date&where=%7B%22_and%22%3A%5B%7B%22river_name%22%3A%7B%22_eq%22%3A%22Aare%22%7D%7D%2C%7B%22gwl_no%22%3A%7B%22_eq%22%3A%22CH0000370000%22%7D%7D%2C%7B%22gewiss_address%22%3A%7B%22_eq%22%3A%22212154%22%7D%7D%2C%7B%22survey_date%22%3A%7B%22_gt%22%3A%222024-01-01T00%3A00%22%7D%7D%5D%7D&format=csv (data download)
 
 We assume that the riverbed profile is the same at the monitoring station than at the closest cross-sectional profile survey (equivalent to assuming a similar average water depth)
-Width: 32m
-Area: 140m^2
-Discharge: 117m^3/s (monitoring station Aare-Thun, average value for April 2024 (same year as pollutant load data & same year and month as riverbed survey))
-Velocity = Q / A = 0.8 m/s
+Width: 32 m
+Area: 140 m^2
+Discharge: 117 m^3/s (monitoring station Aare-Thun, average value for April 2024 (same year as pollutant load data & same year and month as riverbed survey))
+Mean discharge of the Zulg: 2.4 m^3/s (https://de.wikipedia.org/wiki/Zulg)
+
+Velocity = (Q_Aare + Q_Zulg) / A = 0.9 m/s
 

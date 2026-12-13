@@ -20,7 +20,7 @@ from pyproj import CRS
 # ============================================================
 
 # Folder containing the shapefile.
-INPUT_FOLDER = Path(__file__).parent / 'QGIS' / 'aar_banks'
+INPUT_FOLDER = Path(__file__).parent.parent / 'QGIS' / 'aar_banks'
 
 # Name of the input shapefile (without .shp).
 SHAPEFILE_NAME = "aar"
