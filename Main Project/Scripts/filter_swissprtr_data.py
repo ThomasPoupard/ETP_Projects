@@ -1,16 +1,18 @@
 import pandas as pd
-from importlib import Path
+from pathlib import Path
 
-input_file_path = Path(__file__).parent / 'Data' / 'swissprtr-daten-2007-2024.xlsx'
-output_file_path = Path(__file__).parent / 'QGIS' / 'polluting_facilities.csv'
+input_file_path = Path(__file__).parent.parent / 'Data' / 'swissprtr-daten-2007-2024.xlsx'
+output_file_path = Path(__file__).parent.parent / 'QGIS' / 'polluting_facilities.csv'
 
 pollutants_to_keep = [
     "Chloride (als Gesamt-Cl)",
     "Fluoride (als Gesamt-F)",
     "Gesamtphosphor",
+    "Gesamtstickstoff"
 ]
 
 df = pd.read_excel(input_file_path, sheet_name=0, header=0, skiprows=[1, 2, 3])
+df["Pollutant_name"] = df["Pollutant_name"].str.strip()
 
 filtered_df = df[
     (df["Source type"] == "Punktquelle") &

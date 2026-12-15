@@ -1,7 +1,7 @@
 Data sources:
 
-- Registre des polluants SwissPRTR: https://www.bafu.admin.ch/fr/swissprtr-fr
-- Géodonnées autour de l'eau de l'OFEV: https://www.bafu.admin.ch/fr/eau-donnees-sig
+- Registre des polluants SwissPRTR: https://www.bafu.admin.ch/en/swissprtr-en
+- Géodonnées autour de l'eau de l'OFEV: https://www.bafu.admin.ch/en/water-geodata
 - FOEN basic monitoring network for surfaces water: https://data.geo.admin.ch/browser/index.html#/collections/ch.bafu.hydrologie-hydromessstationen/items/hydrologie-hydromessstationen?.asset=asset-hydrologie-hydromessstationen_2056-shp-zip (attention c'est en LV03 EPSG:21781 contrairement à ce qui est indiqué)
 - Water temperature monitoring stations: https://data.geo.admin.ch/browser/index.html#/collections/ch.bafu.hydrologie-wassertemperaturmessstationen/items/hydrologie-wassertemperaturmessstationen
 
@@ -59,4 +59,9 @@ Discharge: 117 m^3/s (monitoring station Aare-Thun, average value for April 2024
 Mean discharge of the Zulg: 2.4 m^3/s (https://de.wikipedia.org/wiki/Zulg)
 
 Velocity = (Q_Aare + Q_Zulg) / A = 0.9 m/s
+
+---
+
+Temperature Aare: 8.5°C (monitoring station Aare-Thun, average value for April 2024)
+Temperature WWTP effluent: 13.5°C (mean wastewater temperature https://pubdb.bfe.admin.ch/fr/sammlungen/potenzial-warmenutzung-ara)
 
